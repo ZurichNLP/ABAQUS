@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<meta charset="UTF-8">
+<title>Language Resource Index — Composite Score Explorer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="page">
+
+	<div class="app-header">
+	  <img src="assets/Abacus-logo.png" alt="Abacus logo" class="app-logo">
+	  <a href="#explorer" class="app-title" id="homeLink">
+	    <div class="eyebrow">The Quantitative Language Resource Index</div>
+	    <h1>ABAQUS</h1>
+	  </a>
+	</div>
+
+  <p class="subtitle">
+    Welcome to the Language Resource Score Explorer.
+    This tool allows you to identify the resource score of more than <strong>8 thousand languages</strong>
+    according to the relative amount of Grammars, Dictionaries, Corpora, Models, Benchmarks, and Parallel data which exist for them.
+    Adjust the weight given to each resource dimension, compare resource availability, and find your language in the long tail.
+    Sources used to calculate the scores are listed in the <code>Data Sources</code> tab, and the calculation approach is described
+    in the <code>Calculation Approach</code> tab.
+  </p>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tabExplorerBtn" data-tab="explorer">Language Resource Score Explorer</button>
+    <button class="tab-btn" id="tabSourcesBtn" data-tab="sources">Data Sources</button>
+    <button class="tab-btn" id="tabCalcBtn" data-tab="calc">Calculation Approach</button>
+    <button class="tab-btn" id="tabRegsBtn" data-tab="regs">Adapted Frameworks</button>
+    <button class="tab-btn" id="tabAnthologyBtn" data-tab="anthology">ACL Anthology</button>
+  </div>
+
+  <div id="explorerView">
+
+  <div class="spectrum-block">
+    <div class="spectrum-label">
+      <span class="lead">Weight Distribution</span>
+      <span class="total" id="totalWeightLabel">Total weight: 24</span>
+    </div>
+    <div class="spectrum" id="spectrumBar"></div>
+    <div class="spectrum-legend" id="spectrumLegend"></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- LEFT: controls -->
+    <div class="card">
+      <h2>Dimension Weights</h2>
+      <p class="card-note">Adjust the weights given to each dimension to create a custom configuration, or select a preset from the dropdown list. Dimensions with higher weight have more influence on the final composite score.</p>
+      <div class="preset-row">
+        <label for="weightPreset" class="preset-label">Weight preset:</label>
+        <select id="weightPreset" class="preset-select"></select>
+      </div>
+      <div id="sliderContainer"></div>
+      <button class="reset-btn" id="resetBtn">Reset to defaults</button>
+    </div>
+
+    <!-- RIGHT: search + table -->
+    <div class="card">
+      <h2>Language Scores</h2>
+      <p class="card-note">Click any column header to sort alphabetically or numerically.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search by language name or ISO3 code…">
+        <span class="range-inputs">
+          Rows <input type="number" id="rangeStart" min="1" value="1"> – <input type="number" id="rangeEnd" min="1" value="200">
+        </span>
+        <span class="result-count" id="resultCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr id="tableHead"></tr>
+          </thead>
+          <tbody id="tableBody"><tr><td class="empty-state">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card longtail-section">
+    <h2>Long Tail of Language Resources</h2>
+    <p class="card-note">
+      Every language currently loaded, ranked highest resource (left) to lowest resource (right) by
+      <select id="longtailSort"></select>.
+      Thin lines are each dimension's normalized value; the bold line is the composite score.
+      Click a language in the table to mark its position, or click on any position on the chart to mark the language.
+    </p>
+    <div id="longtailChart"></div>
+    <div class="longtail-legend" id="longtailLegend"></div>
+  </div>
+
+  <div class="card chart-section">
+    <h2>Resource Profile</h2>
+    <p class="card-note">Click any language in the table above to see its resource composition as a wedge chart, across all six dimensions. Wedge radius reflects each dimension's normalized value; the number shown is the raw count or, for Parallel Data, the 0–100 score.</p>
+    <div id="chartGrid"><div class="chart-empty">No language selected yet. Click a row in the table to see its resource profile.</div></div>
+  </div>
+
+
+  </div>
+
+
+  <div id="dataSourcesView" class="tab-view">
+
+    <div class="card">
+      <h2>What This Index Is Based On</h2>
+      <p class="card-note">
+        The composite score draws on six kinds of evidence: multilingual corpora, multilingual language models,
+        multilingual benchmarks, parallel (translation) corpora, and counts of grammars and dictionaries surveyed
+        from Glottolog's References collection. The tables below list every named source currently included.
+        All reported information is summarized for reference; please consult the original source for details.
+      </p>
+    </div>
+
+    <div class="card source-table-card">
+      <h3>Multilingual Corpora</h3>
+      <div class="source-table-wrap">
+        <table class="source-table">
+          <thead><tr><th>Corpus</th><th>Type</th><th>Size</th><th>Languages</th><th>Year</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://arxiv.org/abs/2506.20920" target="_blank">FineWeb2</a></td><td>Web crawl</td><td>20TB</td><td>1871</td><td>2025</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2309.04662" target="_blank">MADLAD400</a></td><td>Web crawl &amp; parallel</td><td>3T tokens</td><td>417</td><td>2023</td></tr>
+            <tr><td><a href="https://arxiv.org/html/2511.01066" target="_blank">HPLT</a></td><td>Web crawl</td><td>29T tokens</td><td>198</td><td>2025</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2207.04672" target="_blank">NLLB</a></td><td>Parallel &amp; mined bitext</td><td>450GB</td><td>163</td><td>2024</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/1911.00359" target="_blank">CC-100</a></td><td>Web crawl</td><td>—</td><td>115</td><td>2020</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/1910.10683" target="_blank">mC4</a></td><td>Web crawl</td><td>9.7TB</td><td>107</td><td>2023</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/1907.05791" target="_blank">WikiMatrix</a></td><td>Parallel Wikipedia texts</td><td>135M parallel sentences</td><td>59</td><td>2021</td></tr>
+            <tr><td><a href="https://aclanthology.org/L16-1147/" target="_blank">OpenSubtitles</a></td><td>Parallel subtitles</td><td>1689 bitexts / 2.6B sentences</td><td>58</td><td>2016</td></tr>
+            <tr><td><a href="https://hal.science/hal-03823922v1/document" target="_blank">ROOTS</a></td><td>Curated mixture</td><td>1.6TB</td><td>46</td><td>2022</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card source-table-card">
+      <h3>Multilingual Language Models</h3>
+      <div class="source-table-wrap">
+        <table class="source-table">
+          <thead><tr><th>Model</th><th>Type</th><th>Parameters</th><th>Languages</th><th>Year</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://arxiv.org/abs/2509.14233" target="_blank">Apertus</a></td><td>Decoder-only Transformer</td><td>8B / 70B</td><td>1849</td><td>2025</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2509.06888" target="_blank">mmBERT</a></td><td>Encoder-only Transformer</td><td>140M / 307M</td><td>1833</td><td>2026</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2603.16309" target="_blank">Omnilingual MT</a></td><td>Encoder-decoder Transformer</td><td>300M–7B</td><td>1681</td><td>2026</td></tr>
+            <tr><td><a href="https://aclanthology.org/2023.acl-long.61/" target="_blank">Glot500-m</a></td><td>Encoder-only</td><td>126M</td><td>534</td><td>2023</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2207.04672" target="_blank">NLLB</a></td><td>Encoder-decoder / MoE</td><td>600M–54.5B</td><td>204</td><td>2024</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2204.02311" target="_blank">PaLM</a></td><td>Decoder-only Transformer</td><td>8B–540B</td><td>120</td><td>2023</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2112.10668" target="_blank">XGLM</a></td><td>Decoder-only Transformer</td><td>125M–6.7B</td><td>113</td><td>2022</td></tr>
+            <tr><td><a href="https://aclanthology.org/2021.naacl-main.41/" target="_blank">mT5</a></td><td>Encoder-decoder Transformer</td><td>300M–13B</td><td>107</td><td>2021</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/1911.02116" target="_blank">XLM-R</a></td><td>Encoder-only Transformer</td><td>270M / 550M</td><td>99</td><td>2020</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2211.05100" target="_blank">BLOOM</a></td><td>Decoder-only LLM</td><td>176B</td><td>46</td><td>2024</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2307.06018" target="_blank">PolyLM</a></td><td>Decoder-only Transformer</td><td>1.7B / 13B</td><td>18</td><td>2023</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card source-table-card">
+      <h3>Multilingual Benchmarks</h3>
+      <div class="source-table-wrap">
+        <table class="source-table">
+          <thead><tr><th>Benchmark</th><th>Task</th><th>Size</th><th>Languages</th><th>Year</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://arxiv.org/abs/2106.03193" target="_blank">Flores200</a></td><td>Machine Translation</td><td>3k sentences</td><td>204</td><td>2022</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2510.24081" target="_blank">Global PIQA</a></td><td>Commonsense Reasoning</td><td>—</td><td>115</td><td>2026</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2411.16508" target="_blank">ALM-bench</a></td><td>Cultural Question Answering</td><td>22.7k QAs</td><td>100</td><td>2025</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2003.11080" target="_blank">XTREME</a></td><td>Natural Language Inference, Part of Speech Tagging, Named Entity Recognition, Question Answering, Bitext Retrieval</td><td>—</td><td>40</td><td>2020</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2403.11009" target="_blank">DialectBench</a></td><td>Dependency Parsing, Part of Speech Tagging, Named Entity Recognition, Dialect Identification, Sentiment Analysis, Topic Classification, Natural Language Inference, Reading Comprehension, Extractive Question Answering, Machine Translation</td><td>—</td><td>38</td><td>2024</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2503.10497" target="_blank">MMLU-Prox</a></td><td>Multiple Choice Questions</td><td>342.2k QAs</td><td>29</td><td>2025</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2502.07346" target="_blank">BenchMAX</a></td><td>Machine Translation, Question Answering, Code Generation, Instruction Following, Tool Use, Reasoning</td><td>1.945k samples</td><td>17</td><td>2025</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2505.15935" target="_blank">MAPS</a></td><td>Code Generation, Real-world Tasks, Mathematical Reasoning, Security</td><td>805 tasks</td><td>12</td><td>2026</td></tr>
+            <tr><td><a href="https://arxiv.org/abs/2505.14101" target="_blank">MultiHal</a></td><td>Hallucination Evaluation, Knowledge-Graph Question Answering</td><td>25.9k KG paths</td><td>6</td><td>2025</td></tr>
+
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card source-table-card">
+      <h3>Parallel Corpora (<a href="https://aclanthology.org/2020.eamt-1.61/" target="_blank">OPUS</a>)</h3>
+      <p class="card-note">Used to compute the Parallel Data score: how many languages a corpus shares translation pairs with, and how many sentence pairs and corpora that language appears in overall.</p>
+      <div class="source-table-wrap">
+        <table class="source-table">
+          <thead><tr><th>Corpus</th><th>Version</th><th>Bitexts</th><th>Languages</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/translatewiki" target="_blank">translatewiki</a></td><td>v2025-01-01</td><td>203142</td><td>666</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/Tatoeba" target="_blank">Tatoeba</a></td><td>v2023-04-12</td><td>4344</td><td>397</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/wikimedia" target="_blank">wikimedia</a></td><td>v20230407</td><td>3656</td><td>322</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/QED" target="_blank">QED</a></td><td>v2.0a</td><td>9291</td><td>225</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/GNOME" target="_blank">GNOME</a></td><td>v1</td><td>12822</td><td>187</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/MultiCCAligned" target="_blank">(Multi)CCAligned</a></td><td>v1.1 \ v1</td><td>6155</td><td>112</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/TED2020" target="_blank">TED2020</a></td><td>v1</td><td>4796</td><td>108</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/bible-uedin" target="_blank">bible-uedin</a></td><td>v1</td><td>5148</td><td>102</td></tr>
+            <tr><td><a href="https://opus.nlpl.eu/datasets/KDE4" target="_blank">KDE4</a></td><td>v2</td><td>4099</td><td>92</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card source-table-card">
+      <h3>Grammars &amp; Dictionaries</h3>
+      <p class="card-note">
+        Counted per language from Glottolog's <a href="https://glottolog.org/langdoc" target="_blank">References</a> bibliography rather than a fixed named list of sources.
+        This section reflects how many grammar and dictionary entries Glottolog catalogs for each language, used
+        as a proxy for traditional linguistic documentation.
+      </p>
+    </div>
+
+  </div>
+
+  <div id="calculationView" class="tab-view">
+
+    <div class="card">
+      <h2>How the Composite Score Is Calculated</h2>
+      <p class="card-note">
+        For every language, a composite score combines the value of each resource dimension. For Corpus, Model, and
+        Benchmark coverage, maximum scores represent the number of sources included. For Grammars and Dictionaries,
+        an artificial maximum was selected in order to cap values. This is because for some languages, hundreds of grammars and
+        dictionaries are listed, and this cap stops the inflation of scores for these instances while ensuring
+        genuinely high-resource languages don't receive comparably low scores. For Parallel Data coverage, scores
+        already arrive normalized on a 0–100 scale and so are rescaled linearly rather than log-compressed.
+      </p>
+    </div>
+
+    <div class="card calc-card">
+      <h3>Step 1 — Normalizing Each Dimension</h3>
+      <p class="card-note">
+        Each dimension's raw count <var>c<sub>r</sub></var> is converted into a normalized score
+        <var>n<sub>r</sub></var> (between 0 and 1). Count-based
+        dimensions are log-compressed against a fixed maximum <var>M<sub>r</sub></var>; Parallel Data, already a 0–100 score, is
+        rescaled linearly instead:
+      </p>
+      <div class="formula-block">
+        n<sub>r</sub> = min ( 1, ln(1 + c<sub>r</sub>) / ln(1 + M<sub>r</sub>) )
+        &nbsp;&nbsp;for r &isin; {Grammars, Dictionaries, Corpora, Models, Benchmarks}
+        <br>
+        n<sub>r</sub> = min ( 1, c<sub>r</sub> / 100 )
+        &nbsp;&nbsp;for r = Parallel Data
+      </div>
+      <p class="card-note">
+        Log-normalization compresses the count scale so that, for example, the difference between 5 and 10
+        grammars matters more than the difference between 200 and 205. The min(1, ·) cap ensures no single
+        dimension can contribute more than its full share regardless of how far a raw count exceeds the maximum.
+      </p>
+    </div>
+
+    <div class="card calc-card">
+      <h3>Step 2 — Combining Dimensions into a Composite Score</h3>
+      <p class="card-note">
+        The six normalized dimension scores are combined into a single composite score <var>S</var> (between 0 and 100) using a
+        weighted average, where each dimension's weight <var>w<sub>r</sub></var> determines how much influence it has relative to
+        the others:
+      </p>
+      <div class="formula-block">
+        S = 100 &middot; Σ<sub>r&isin;R</sub> (w<sub>r</sub> &middot; n<sub>r</sub>) / Σ<sub>r&isin;R</sub> w<sub>r</sub>
+      </div>
+      <p class="card-note">
+        where R = {Grammars, Dictionaries, Corpora, Models, Benchmarks, Parallel Data}. Because the denominator is
+        always the sum of whichever weights are currently set, the weights don't need to add up to any particular
+        total. This is exactly what the sliders on the Explorer tab
+        control.
+      </p>
+    </div>
+
+    <div class="card calc-card">
+      <h3>Where the Parallel Data Score Comes From</h3>
+      <p class="card-note">
+        Parallel Data's input score (the 0–100 value used above) is itself computed upstream from OPUS corpus
+        coverage, before it ever reaches the composite formula. For each language <var>i</var>, a score is given based on
+        how many corpora include it, how many distinct translation partner languages it shares data with, and how
+        many total sentence pairs exist for it overall:
+      </p>
+      <div class="formula-block">
+        score = 100 &middot; ( w<sub>c</sub>&middot;ĉ<sub>i</sub> + w<sub>p</sub>&middot;p̂<sub>i</sub> + w<sub>s</sub>&middot;ŝ<sub>i</sub> )
+      </div>
+      <p class="card-note">
+        where <var>c<sub>i</sub></var> is the number of corpora covering language <var>i</var>, <var>p<sub>i</sub></var> is the number of distinct translation
+        partners, and <var>s<sub>i</sub></var> is the total sentence pairs across all corpora. Each component <var>x̂<sub>i</sub></var> is
+        min–max normalized after log-compression, relative to every other language <var>j</var> in the dataset:
+      </p>
+      <div class="formula-block">
+        x̂<sub>i</sub> = ( ln(1+x<sub>i</sub>) &minus; min<sub>j</sub> ln(1+x<sub>j</sub>) )
+        / ( max<sub>j</sub> ln(1+x<sub>j</sub>) &minus; min<sub>j</sub> ln(1+x<sub>j</sub>) )
+      </div>
+    </div>
+
+    <div class="card calc-card">
+      <h3>Current Weights &amp; Maxima</h3>
+      <p class="card-note">
+        These reflect the values which the sliders on the Explorer tab are currently set to. Adjust them there and
+        return to this tab to see the values update.
+      </p>
+      <div class="source-table-wrap">
+        <table class="source-table" id="calcWeightsTable">
+          <thead><tr><th>Dimension</th><th>Current Weight</th><th>Maximum (M<sub>r</sub>)</th><th>Normalization</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+
+  <div id="calculationRegsView" class="tab-view">
+
+    <div class="card">
+      <h2>Adapted Frameworks</h2>
+      <p class="card-note">
+        The composite score is adapted under different existing frameworks of language resource evaluation. The underlying data and scoring approach remain the same, but the framing of the index is adjusted according to the goals and priorities of each framework.
+      </p>
+    </div>
+
+    <div class="card source-table-card">
+      <h3>Available Frameworks</h3>
+      <div class="source-table-wrap">
+        <table class="source-table" id="regimesTable">
+          <thead><tr><th>Source</th><th>Description</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card calc-card">
+      <h3>Language Resource Distribution (Joshi et al. 2020)</h3>
+      <p class="card-note">
+        Corpora (unlabeled-data analog) vs. Benchmarks (labeled-data analog) for every loaded language.
+        Color reflects the current composite score (red = low, green = high). Click any dot to select
+        that language elsewhere in the tool.
+      </p>
+      <div id="joshiScatterChart"></div>
+      <div class="lt-axis-label chart-caption">
+        Dot size in the Benchmarks=0 region scales with cluster size; jitter is for visual separation only.
+      </div>
+    </div>
+
+    <div class="card calc-card">
+      <h3>Blasi et al. (2022) Demand-Weighted Regime</h3>
+      <p class="card-note">
+        Weights each language's resource score by its share of global speaker population, following
+        Blasi et al.'s demand parameter <var>τ</var>. Click any bar to select that language elsewhere in the tool.
+      </p>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="name">τ (demand exponent)</span>
+          <span class="val" id="val-tau">1.00</span>
+        </div>
+        <input type="range" min="0" max="1" step="0.05" value="1" id="slider-tau">
+      </div>
+
+      <div class="slider-row">
+        <div class="slider-top">
+          <span class="name">Range of languages shown individually</span>
+        </div>
+        <div class="blasi-range-inputs">
+          Rank <input type="number" id="blasiRangeStart" min="1" value="1">
+          to <input type="number" id="blasiRangeEnd" min="1" value="20">
+          <span class="range-hint">(max 100 at once)</span>
+        </div>
+      </div>
+
+      <div id="blasiSummary" class="blasi-summary"></div>
+      <div id="blasiFigure2Chart" class="blasi-chart"></div>
+    </div>
+
+  </div>
+
+<div id="anthologyView" class="tab-view">
+
+  <div class="card">
+    <h2>Low-Resource Labels in the ACL Anthology</h2>
+    <p class="card-note">
+      Titles and abstracts of ACL Anthology papers were analyzed to identify which languages each paper
+      studies, and which it frames as "low-resource" (or an equivalent term). Use the overview below for
+      corpus-wide statistics, or look up a specific language to see the papers that study it.
+    </p>
+    <div id="anthologyStats" class="anthology-stats"></div>
+  </div>
+
+  <div class="card calc-card">
+    <h3>Papers Per Year</h3>
+    <p class="card-note">Number of analyzed papers by year (log scale — the corpus grows sharply after 2019).</p>
+    <div id="anthologyYearChart"></div>
+  </div>
+
+  <div class="card calc-card">
+    <h3>Most-Studied Languages</h3>
+    <p class="card-note">
+      Top languages by number of papers that study them (bar length). The darker overlay shows how many
+      of those papers frame the language as low-resource.
+    </p>
+    <div id="anthologyTopChart"></div>
+  </div>
+
+	<div class="card calc-card">
+	  <h3>Attention vs. Resources</h3>
+	  <p class="card-note">
+	    Each dot is a language present in both datasets. Horizontal: how many Anthology papers study it (log scale).
+	    Vertical: its ABAQUS composite score. Color reflects how often studying papers frame it as low-resource
+	    (pale = rarely, dark = almost always). Click a dot to select that language elsewhere in the tool.
+	  </p>
+	  <div id="anthologyScatterChart"></div>
+	</div>
+
+  <div class="card calc-card">
+    <h3>Look Up a Language</h3>
+    <p class="card-note">Search a language name to list every analyzed paper that studies it. A badge marks papers that label it low-resource; each ID links to its Anthology page.</p>
+    <div class="search-bar">
+      <input type="text" id="anthologySearch" placeholder="e.g. yoruba, occitan, machine translation…">
+      <span class="result-count" id="anthologyResultCount"></span>
+    </div>
+    <div id="anthologyPaperList" class="anthology-paper-list"></div>
+  </div>
+
+
+</div>
+</div>
+
+
+<script src="js/config.js"></script>
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>
