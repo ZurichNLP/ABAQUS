@@ -1,0 +1,47 @@
+name: Suggest a resource
+description: Propose a corpus, model, benchmark, or parallel dataset for the next ABAQUS update
+title: "[Resource] "
+labels: ["new-resource"]
+body:
+  - type: dropdown
+    id: dimension
+    attributes:
+      label: Dimension
+      options:
+        - Corpus
+        - Model
+        - Benchmark
+        - Parallel corpus
+        - Grammars / Dictionaries
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Resource name
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Paper or project link
+    validations:
+      required: true
+  - type: textarea
+    id: languages
+    attributes:
+      label: Languages covered
+      description: ISO 639-3 codes (comma-separated), or where the language list is documented.
+    validations:
+      required: true
+  - type: checkboxes
+    id: criteria
+    attributes:
+      label: Inclusion criteria
+      options:
+        - label: The resource publicly documents which languages it covers.
+          required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes

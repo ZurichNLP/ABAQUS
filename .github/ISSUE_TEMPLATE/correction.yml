@@ -1,0 +1,28 @@
+name: Report a correction
+description: Report an incorrect score, missing resource, or wrong language mapping
+title: "[Correction] "
+labels: ["correction"]
+body:
+  - type: input
+    id: iso
+    attributes:
+      label: Language (ISO 639-3)
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-type
+    attributes:
+      label: Type of issue
+      options:
+        - Missing resource for this language
+        - Resource wrongly attributed to this language
+        - Wrong language mapping (e.g. macrolanguage or variety)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details and evidence
+    validations:
+      required: true

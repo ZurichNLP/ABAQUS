@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/styles.css?v=4">
 </head>
 <body>
 <div class="page">
@@ -15,10 +15,15 @@
 	<div class="app-header">
 	  <img src="assets/Abacus-logo.png" alt="Abacus logo" class="app-logo">
 	  <a href="#explorer" class="app-title" id="homeLink">
-	    <div class="eyebrow">The Quantitative Language Resource Index</div>
 	    <h1>ABAQUS</h1>
+	    <div class="tagline">The Quantitative Language Resource Index</div>
 	  </a>
 	</div>
+
+  <div class="corner-ribbon">
+    <a href="https://github.com/ZurichNLP/ABAQUS/issues/new/choose" target="_blank" rel="noopener"
+       title="Suggest a missing resource or report an error in a score or language mapping">Contribute</a>
+  </div>
 
   <p class="subtitle">
     Welcome to the Language Resource Score Explorer.
@@ -100,6 +105,7 @@
     <h2>Resource Profile</h2>
     <p class="card-note">Click any language in the table above to see its resource composition as a wedge chart, across all six dimensions. Wedge radius reflects each dimension's normalized value; the number shown is the raw count or, for Parallel Data, the 0–100 score.</p>
     <div id="chartGrid"><div class="chart-empty">No language selected yet. Click a row in the table to see its resource profile.</div></div>
+    <div id="reportLink" class="report-link"></div>
   </div>
 
 
@@ -419,6 +425,45 @@
 
 
 </div>
+
+  <footer class="site-footer">
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/Abacus-logo.png" alt="" class="footer-logo">
+        <div>
+          <div class="footer-name">ABAQUS</div>
+          <a class="footer-affil" href="https://www.cl.uzh.ch/" target="_blank" rel="noopener">Department of Computational Linguistics, University of Zurich</a>
+        </div>
+      </div>
+      <div class="footer-people">
+        <div class="footer-label">Developed by</div>
+        <div class="footer-names">
+          <a href="mailto:jana.massoud@uzh.ch">Jana Massoud</a><span class="slash">/</span><span>Sina Ahmadi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Data snapshot: July 2026</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>CC BY 4.0</span>
+      <span class="sep" aria-hidden="true"></span>
+      <a href="https://github.com/ZurichNLP/ABAQUS" target="_blank" rel="noopener">GitHub</a>
+      <span class="sep" aria-hidden="true"></span>
+      <details class="footer-cite-toggle">
+        <summary>Cite</summary>
+<pre class="footer-cite">@misc{massoud-ahmadi-2026-abaqus,
+  title  = {ABAQUS: The Quantitative Language Resource Index},
+  author = {Massoud, Jana and Ahmadi, Sina},
+  year   = {2026},
+  note   = {https://zurichnlp.github.io/ABAQUS/}
+}</pre>
+      </details>
+    </div>
+
+  </footer>
+
 </div>
 
 

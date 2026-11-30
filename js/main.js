@@ -1,3 +1,19 @@
+const REPO_ISSUE_URL = "https://github.com/ZurichNLP/ABAQUS/issues/new";
+
+function updateReportLink(iso, name) {
+  const el = document.getElementById('reportLink');
+  if (!el) return;
+  if (!iso) { el.innerHTML = ''; return; }
+
+  const href = `${REPO_ISSUE_URL}?` + new URLSearchParams({
+    template: 'correction.yml',
+    title: `[Correction] ${name} (${iso})`,
+    iso: iso
+  });
+
+  el.innerHTML = `<a class="footer-btn" href="${href}" target="_blank" rel="noopener">Report an issue with ${name}</a>`;
+}
+
 let anthologyData = [];
 function parseJSONL(text) {
   return text.trim().split(/\r?\n/)
